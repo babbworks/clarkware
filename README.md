@@ -4,6 +4,32 @@
 
 ---
 
+## What is it?
+
+Clarkware is a manufacturing facility operations platform. Technicians, supervisors, and integrated tools get a unified browser-based shell for tracking jobs, posting notes, managing communications, flagging issues, and running AI-assisted workflows. Built on a Fastify REST+WebSocket backend, an Eclipse Theia browser shell, PostgreSQL, MinIO, XMPP (Prosody), and optional IPC-CFX AMQP integration for machine-level event streams.
+
+## The Problem
+
+Factory floors run on a mix of paper, spreadsheets, WhatsApp, and legacy MES systems that don't talk to each other. Technicians have no single place to see the state of a job, post a note, flag an issue, and get an AI summary of what happened last shift — simultaneously, in real time, from any workstation. The tools that exist are either too heavyweight (SAP, Oracle) or too lightweight (shared folders, group chats).
+
+## How it Works
+
+A Turborepo monorepo with two applications (`api`, `ipe`) and eight shared packages. The API handles REST routes and a per-job WebSocket event stream. The IPE shell (Eclipse Theia) renders Clarkware widgets as IDE-style panels. The event store is append-only; every state transition is a domain event. AI routes connect to Claude for summarisation, note drafting, and alert routing.
+
+## Current Status
+
+P1 V1 — core job lifecycle (draft → active → paused → complete/void), notes, real-time WebSocket event stream, auth (JWT + RBAC), artifact storage (MinIO), and AI routes all working. Issues, conversations, shifts, and presence are scaffolded with DB tables and route stubs but no UI yet. XMPP messaging package complete but not wired to the Messages panel.
+
+## The Vision
+
+An operations platform for industrial environments that treats the factory floor like a software engineering environment — with real-time event streams, AI assistance, structured job records, and full observability. The goal is a tool where a technician can open a job, see everything that happened, post a note, and get an AI-drafted summary of the shift — all without leaving a single interface.
+
+## Industry Context
+
+Manufacturing operations software ranges from $500K SAP implementations to whiteboards and group chats. The middle is underserved. Small and mid-size manufacturers — job shops, fabricators, assembly operations — need a connected operations platform they can self-host, configure, and extend without an enterprise software contract. Clarkware targets that gap.
+
+---
+
 ## Architecture
 
 Clarkware is structured as a **pnpm + Turborepo monorepo** with two applications and eight shared packages.
